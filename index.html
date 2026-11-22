@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NTUE Computer Science 林定遠's Projects</title>
+  <style>
+    /* 淺色 / 深色模式變數 */
+    :root {
+      --bg-color: #f8f9fa;
+      --surface-color: #ffffff;
+      --text-color: #222222;
+      --muted-text: #555555;
+      --border-color: #d0d7de;
+      --accent-color: #2563eb;
+      --card-bg: #f1f5f9;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --surface-color: #1e1e1e;
+      --text-color: #f1f1f1;
+      --muted-text: #b0b0b0;
+      --border-color: #333333;
+      --accent-color: #60a5fa;
+      --card-bg: #2a2a2a;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 1. 頂部標題列 */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px 24px;
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      background-color: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: bold;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .site-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    /* 2. 導覽列 */
+    .navbar {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-list {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 12px 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .nav-item:not(:last-child)::after {
+      content: "|";
+      position: absolute;
+      right: 0;
+      color: var(--border-color);
+    }
+
+    .nav-item a:hover {
+      color: var(--accent-color);
+    }
+
+    .mode-btn {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    .clock-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    /* 3. 主視覺輪播區 */
+    .carousel-section {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .carousel-slide:nth-child(1) { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .carousel-slide:nth-child(2) { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+    .carousel-slide:nth-child(3) { background: linear-gradient(135deg, #8b5cf6, #5b21b6); color: #fff; }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .carousel-btn.prev { left: 16px; }
+    .carousel-btn.next { right: 16px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      border: none;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    /* 主內容容器 */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* 4. Recently News & Future Planning 雙欄區 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .news-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .planning-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      min-height: 168px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 5. Excellent Works 區塊 */
+    .works-section {
+      margin-bottom: 48px;
+    }
+
+    .works-heading {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .work-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px;
+      min-height: 220px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 6. 頁尾區 */
+    footer {
+      background-color: var(--surface-color);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      min-width: 130px;
+      text-align: center;
+      padding: 10px 24px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      font-weight: 700;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: var(--muted-text);
+    }
+
+    .contact-value {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 4px 12px;
+      border-radius: 4px;
+      min-width: 200px;
+      font-size: 0.95rem;
+    }
+
+    .visitor-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .visitor-count {
+      display: inline-block;
+      min-width: 72px;
+      text-align: center;
+      padding: 4px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background-color: var(--card-bg);
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-color);
+    }
+
+    /* 響應式調整 */
+    @media (max-width: 768px) {
+      .info-grid,
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-item:not(:last-child)::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部標題與大頭貼／Logo -->
+  <header class="top-header">
+    <div class="logo-circle">
+      <!-- 若要放圖片，可將下方文字改為 <img src="你的圖片路徑.jpg" alt="Logo"> -->
+      圖片
+    </div>
+    <h1 class="site-title">NTUE Computer Science 林定遠's Projects</h1>
+  </header>
+
+  <!-- 2. 導覽列 -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#about">About Me</a></li>
+      <li class="nav-item"><a href="#works">Projects</a></li>
+      <li class="nav-item"><a href="#resume">Resume</a></li>
+      <li class="nav-item"><a href="#social">Social Link</a></li>
+      <li class="nav-item">
+        <button id="themeToggle" class="mode-btn" type="button">Dark / Light Mode</button>
+      </li>
+      <li class="nav-item">
+        <span id="liveClock" class="clock-display">--:--:--</span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- 3. 輪播區 -->
+  <section class="carousel-section" aria-label="Featured Slides">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <h2>歡迎來到我的個人作品集</h2>
+        <p>這裡記錄了我在國北教大資科系的學習與開發專案。</p>
+      </div>
+      <div class="carousel-slide">
+        <h2>精選專案展示</h2>
+        <p>涵蓋網頁開發、演算法實作與互動式應用程式。</p>
+      </div>
+      <div class="carousel-slide">
+        <h2>持續探索與成長</h2>
+        <p>點擊下方區塊了解更多最新消息與未來規劃。</p>
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" id="prevBtn" aria-label="上一張">&#10094;</button>
+    <button class="carousel-btn next" id="nextBtn" aria-label="下一張">&#10095;</button>
+
+    <div class="carousel-dots" id="carouselDots">
+      <button class="dot active" data-index="0" aria-label="第 1 張"></button>
+      <button class="dot" data-index="1" aria-label="第 2 張"></button>
+      <button class="dot" data-index="2" aria-label="第 3 張"></button>
+    </div>
+  </section>
+
+  <!-- 主要內容區 -->
+  <main class="container">
+
+    <!-- 4. Recently News 與 Future Planning -->
+    <section class="info-grid" id="about">
+      <div>
+        <h2 class="section-heading">📰 Recently News</h2>
+        <div class="news-list">
+          <article class="news-card">
+            <h3>最新消息 1</h3>
+            <p>這裡可以放近期參與的競賽、課程專題或活動更新。</p>
+          </article>
+          <article class="news-card">
+            <h3>最新消息 2</h3>
+            <p>這裡可以放最新完成的網站功能或部落格筆記。</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="resume">
+        <h2 class="section-heading">☆ Future Planning</h2>
+        <div class="planning-card">
+          <h3>未來目標與規劃</h3>
+          <p>例如：精進前後端開發技術、學習機器學習與人工智慧應用、規劃實習或專題研究方向。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Excellent Works -->
+    <section class="works-section" id="works">
+      <h2 class="works-heading">Excellent Works</h2>
+      <div class="works-grid">
+        <article class="work-card">
+          <div>
+            <h3>作品一：專案名稱</h3>
+            <p>簡短介紹這個作品的功能、使用的技術（如 HTML/CSS/JS、Python、C++ 等）與開發心得。</p>
+          </div>
+          <a href="#" style="color: var(--accent-color); font-weight: 600;">查看更多 &rarr;</a>
+        </article>
+
+        <article class="work-card">
+          <div>
+            <h3>作品二：專案名稱</h3>
+            <p>簡短介紹第二個代表作品的亮點、截圖連結或 GitHub 專案位置。</p>
+          </div>
+          <a href="#" style="color: var(--accent-color); font-weight: 600;">查看更多 &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. 頁尾：社群按鈕、聯絡資訊、訪問人數 -->
+  <footer id="social">
+    <div class="footer-inner">
+      <div class="social-row">
+        <a href="https://www.facebook.com" target="_blank" class="social-btn">FB</a>
+        <a href="https://www.instagram.com" target="_blank" class="social-btn">IG</a>
+        <a href="https://www.youtube.com" target="_blank" class="social-btn">YT.</a>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="contact-info">
+          <span class="contact-label">phone number</span>
+          <span class="contact-value">09XX-XXX-XXX</span>
+
+          <span class="contact-label">gmail</span>
+          <span class="contact-value">yourname@gmail.com</span>
+
+          <span class="contact-label">School</span>
+          <span class="contact-value">國立臺北教育大學 資訊科學系</span>
+        </div>
+
+        <div class="visitor-box">
+          <span>訪問人數</span>
+          <span id="visitorCount" class="visitor-count">1</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 深色 / 淺色模式切換
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    // 2. 即時時間顯示
+    const liveClock = document.getElementById("liveClock");
+    function updateClock() {
+      const now = new Date();
+      liveClock.textContent = now.toLocaleTimeString("zh-TW", { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 3. 輪播功能
+    const track = document.getElementById("carouselTrack");
+    const dots = document.querySelectorAll(".dot");
+    const totalSlides = dots.length;
+    let currentIndex = 0;
+
+    function goToSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => goToSlide(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goToSlide(currentIndex + 1));
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
+    });
+
+    // 每 5 秒自動切換
+    setInterval(() => goToSlide(currentIndex + 1), 5000);
+
+    // 4. 簡易訪問人數計數（使用瀏覽器 localStorage 記錄）
+    const visitorEl = document.getElementById("visitorCount");
+    let count = Number(localStorage.getItem("visitCount") || 0) + 1;
+    localStorage.setItem("visitCount", count);
+    visitorEl.textContent = count;
+  </script>
+</body>
+</html>
