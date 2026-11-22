@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Links | NTUE Computer Science 林宖逸</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --surface-color: #ffffff;
+      --text-color: #222222;
+      --muted-text: #555555;
+      --border-color: #d0d7de;
+      --accent-color: #2563eb;
+      --card-bg: #f1f5f9;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --surface-color: #1e1e1e;
+      --text-color: #f1f1f1;
+      --muted-text: #b0b0b0;
+      --border-color: #333333;
+      --accent-color: #60a5fa;
+      --card-bg: #2a2a2a;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px;
+      min-height: 110px;
+      background-image:
+        linear-gradient(rgba(15, 32, 67, 0.82), rgba(10, 24, 51, 0.88)),
+        url("c001.jpg");
+      background-color: #0d1b3e;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-bottom: 2px solid #1a365d;
+      overflow: hidden;
+    }
+
+    .top-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.25), transparent 60%),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      pointer-events: none;
+    }
+
+    .site-title {
+      position: relative;
+      z-index: 1;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(59, 130, 246, 0.6);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .navbar {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-list {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 12px 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .nav-item:not(:last-child)::after {
+      content: "|";
+      position: absolute;
+      right: 0;
+      color: var(--border-color);
+    }
+
+    .nav-item a:hover {
+      color: var(--accent-color);
+    }
+
+    .mode-btn {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    .clock-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .page-heading {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .page-intro {
+      margin-bottom: 24px;
+      color: var(--muted-text);
+      text-align: center;
+    }
+
+    .social-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .social-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-color);
+    }
+
+    .social-avatar {
+      width: 72px;
+      height: 72px;
+      display: block;
+    }
+
+    .social-info h3 {
+      margin-bottom: 4px;
+    }
+
+    .social-info p {
+      color: var(--muted-text);
+      overflow-wrap: anywhere;
+    }
+
+    .social-action {
+      color: var(--accent-color);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .nav-item:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .social-card {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .social-avatar {
+        width: 60px;
+        height: 60px;
+      }
+
+      .social-action {
+        grid-column: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <h1 class="site-title">NTUE Computer Science 林宖逸's Projects</h1>
+  </header>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html">Main</a></li>
+      <li class="nav-item"><a href="about.html">About Me</a></li>
+      <li class="nav-item"><a href="projects.html">Projects</a></li>
+      <li class="nav-item"><a href="resume.html">Resume</a></li>
+      <li class="nav-item"><a href="social.html" aria-current="page">Social Link</a></li>
+      <li class="nav-item">
+        <button id="themeToggle" class="mode-btn" type="button">Dark / Light Mode</button>
+      </li>
+      <li class="nav-item">
+        <span id="liveClock" class="clock-display">--:--:--</span>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section aria-labelledby="socialHeading">
+      <h2 class="page-heading" id="socialHeading">社群連結</h2>
+      <p class="page-intro">點選連結前往我的社群平台。</p>
+      <div class="social-list">
+        <a class="social-card" href="https://www.facebook.com/share/17X5GafRPR" target="_blank" rel="noopener noreferrer">
+          <svg class="social-avatar" viewBox="0 0 48 48" role="img" aria-labelledby="facebookIconTitle">
+            <title id="facebookIconTitle">Facebook 圖示</title>
+            <circle cx="24" cy="24" r="24" fill="#1877f2" />
+            <path d="M27 41V26h5l.8-6H27v-3.8c0-1.7.6-2.8 2.9-2.8H33V8.1c-.5-.1-2.3-.2-4.4-.2-4.3 0-7.3 2.6-7.3 7.5V20h-4.8v6h4.8v15z" fill="#fff" />
+          </svg>
+          <span class="social-info">
+            <h3>Facebook</h3>
+            <p>個人 Facebook 頁面</p>
+          </span>
+          <span class="social-action">前往 &rarr;</span>
+        </a>
+
+        <a class="social-card" href="https://www.instagram.com/yinst16_" target="_blank" rel="noopener noreferrer">
+          <svg class="social-avatar" viewBox="0 0 48 48" role="img" aria-labelledby="instagramIconTitle">
+            <title id="instagramIconTitle">Instagram 圖示</title>
+            <defs>
+              <linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#feda75" />
+                <stop offset="0.5" stop-color="#d62976" />
+                <stop offset="1" stop-color="#4f5bd5" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="24" fill="url(#instagramGradient)" />
+            <rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3" />
+            <circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3" />
+            <circle cx="32" cy="16" r="2" fill="#fff" />
+          </svg>
+          <span class="social-info">
+            <h3>Instagram</h3>
+            <p>@yinst16_</p>
+          </span>
+          <span class="social-action">前往 &rarr;</span>
+        </a>
+
+        <a class="social-card" href="https://youtube.com/@redyi3406" target="_blank" rel="noopener noreferrer">
+          <svg class="social-avatar" viewBox="0 0 48 48" role="img" aria-labelledby="youtubeIconTitle">
+            <title id="youtubeIconTitle">YouTube 圖示</title>
+            <circle cx="24" cy="24" r="24" fill="#ff0033" />
+            <path d="M35 17.2a4 4 0 0 0-2.8-2.8C29.7 13.7 24 13.7 24 13.7s-5.7 0-8.2.7a4 4 0 0 0-2.8 2.8c-.7 2.5-.7 6.8-.7 6.8s0 4.3.7 6.8a4 4 0 0 0 2.8 2.8c2.5.7 8.2.7 8.2.7s5.7 0 8.2-.7a4 4 0 0 0 2.8-2.8c.7-2.5.7-6.8.7-6.8s0-4.3-.7-6.8z" fill="#fff" />
+            <path d="m21 29 9-5-9-5z" fill="#ff0033" />
+          </svg>
+          <span class="social-info">
+            <h3>YouTube</h3>
+            <p>@redyi3406</p>
+          </span>
+          <span class="social-action">前往 &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    const liveClock = document.getElementById("liveClock");
+    function updateClock() {
+      liveClock.textContent = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

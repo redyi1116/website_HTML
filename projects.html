@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | NTUE Computer Science 林宖逸</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --surface-color: #ffffff;
+      --text-color: #222222;
+      --muted-text: #555555;
+      --border-color: #d0d7de;
+      --accent-color: #2563eb;
+      --card-bg: #f1f5f9;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --surface-color: #1e1e1e;
+      --text-color: #f1f1f1;
+      --muted-text: #b0b0b0;
+      --border-color: #333333;
+      --accent-color: #60a5fa;
+      --card-bg: #2a2a2a;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px;
+      min-height: 110px;
+      background-image:
+        linear-gradient(rgba(15, 32, 67, 0.82), rgba(10, 24, 51, 0.88)),
+        url("c001.jpg");
+      background-color: #0d1b3e;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-bottom: 2px solid #1a365d;
+      overflow: hidden;
+    }
+
+    .top-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.25), transparent 60%),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      pointer-events: none;
+    }
+
+    .site-title {
+      position: relative;
+      z-index: 1;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(59, 130, 246, 0.6);
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .navbar {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-list {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 12px 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .nav-item:not(:last-child)::after {
+      content: "|";
+      position: absolute;
+      right: 0;
+      color: var(--border-color);
+    }
+
+    .nav-item a:hover {
+      color: var(--accent-color);
+    }
+
+    .mode-btn {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    .clock-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent-color);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .works-heading {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .work-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px;
+      min-height: 220px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-illustration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1.1 / 1;
+      min-height: 125px;
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      overflow: hidden;
+    }
+
+    .project-illustration svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .work-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .work-card h3 {
+      margin-bottom: 0;
+    }
+
+    .work-link {
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .nav-item:not(:last-child)::after {
+        display: none;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .work-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-illustration {
+        width: 100%;
+        max-width: 220px;
+        min-height: 120px;
+        justify-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <h1 class="site-title">NTUE Computer Science 林宖逸's Projects</h1>
+  </header>
+
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="index.html">Main</a></li>
+      <li class="nav-item"><a href="about.html">About Me</a></li>
+      <li class="nav-item"><a href="projects.html" aria-current="page">Projects</a></li>
+      <li class="nav-item"><a href="resume.html">Resume</a></li>
+      <li class="nav-item"><a href="social.html">Social Link</a></li>
+      <li class="nav-item">
+        <button id="themeToggle" class="mode-btn" type="button">Dark / Light Mode</button>
+      </li>
+      <li class="nav-item">
+        <span id="liveClock" class="clock-display">--:--:--</span>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section aria-labelledby="worksHeading">
+      <h2 class="works-heading" id="worksHeading">Excellent Works</h2>
+      <div class="works-grid">
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="webProjectTitle">
+              <title id="webProjectTitle">網頁專案介面簡圖</title>
+              <rect x="22" y="20" width="176" height="120" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+              <path d="M22 30a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v12H22z" fill="#bfdbfe" />
+              <circle cx="36" cy="31" r="3" fill="#ef4444" />
+              <circle cx="48" cy="31" r="3" fill="#f59e0b" />
+              <circle cx="60" cy="31" r="3" fill="#22c55e" />
+              <rect x="34" y="54" width="42" height="72" rx="4" fill="#e2e8f0" />
+              <rect x="84" y="54" width="100" height="30" rx="4" fill="#dbeafe" />
+              <rect x="92" y="62" width="48" height="5" rx="2.5" fill="#2563eb" />
+              <rect x="92" y="72" width="76" height="4" rx="2" fill="#94a3b8" />
+              <rect x="84" y="92" width="46" height="34" rx="4" fill="#d1fae5" />
+              <rect x="138" y="92" width="46" height="34" rx="4" fill="#ede9fe" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品一：專案名稱</h3>
+            <p>簡短介紹這個作品的功能、使用的技術（如 HTML/CSS/JS、Python、C++ 等）與開發心得。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="algorithmProjectTitle">
+              <title id="algorithmProjectTitle">演算法與節點流程簡圖</title>
+              <path d="M55 48 108 34l55 28-14 58-67 4-35-42z" fill="none" stroke="#94a3b8" stroke-width="4" />
+              <path d="m55 48 40 34 68-20M95 82l57 38M95 82l-13 42M108 34l-13 48" fill="none" stroke="#64748b" stroke-width="3" />
+              <circle cx="55" cy="48" r="13" fill="#3b82f6" />
+              <circle cx="108" cy="34" r="13" fill="#8b5cf6" />
+              <circle cx="163" cy="62" r="13" fill="#10b981" />
+              <circle cx="95" cy="82" r="15" fill="#f59e0b" />
+              <circle cx="152" cy="120" r="13" fill="#ec4899" />
+              <circle cx="82" cy="124" r="13" fill="#06b6d4" />
+              <circle cx="42" cy="82" r="13" fill="#6366f1" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品二：專案名稱</h3>
+            <p>簡短介紹第二個代表作品的亮點、截圖連結或 GitHub 專案位置。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="codeProjectTitle">
+              <title id="codeProjectTitle">程式碼視窗簡圖</title>
+              <rect x="28" y="22" width="164" height="116" rx="9" fill="#1e293b" />
+              <path d="M28 32a10 10 0 0 1 10-10h144a10 10 0 0 1 10 10v12H28z" fill="#334155" />
+              <circle cx="43" cy="33" r="3" fill="#ef4444" />
+              <circle cx="55" cy="33" r="3" fill="#f59e0b" />
+              <circle cx="67" cy="33" r="3" fill="#22c55e" />
+              <rect x="44" y="60" width="8" height="4" rx="2" fill="#60a5fa" />
+              <rect x="59" y="60" width="72" height="4" rx="2" fill="#c4b5fd" />
+              <rect x="59" y="72" width="102" height="4" rx="2" fill="#94a3b8" />
+              <rect x="44" y="84" width="8" height="4" rx="2" fill="#34d399" />
+              <rect x="59" y="84" width="84" height="4" rx="2" fill="#fbbf24" />
+              <rect x="59" y="96" width="68" height="4" rx="2" fill="#94a3b8" />
+              <rect x="44" y="108" width="8" height="4" rx="2" fill="#60a5fa" />
+              <rect x="59" y="108" width="56" height="4" rx="2" fill="#f472b6" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品三：專案名稱</h3>
+            <p>簡短介紹第三個代表作品的功能、使用技術與開發成果。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="dataProjectTitle">
+              <title id="dataProjectTitle">資料圖表簡圖</title>
+              <rect x="28" y="20" width="164" height="120" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <path d="M56 116h112M60 112V48" fill="none" stroke="#64748b" stroke-width="3" />
+              <path d="M72 112V86h20v26z" fill="#60a5fa" />
+              <path d="M104 112V65h20v47z" fill="#8b5cf6" />
+              <path d="M136 112V48h20v64z" fill="#10b981" />
+              <path d="m68 72 35-18 31 8 25-24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="68" cy="72" r="4" fill="#f59e0b" />
+              <circle cx="103" cy="54" r="4" fill="#f59e0b" />
+              <circle cx="134" cy="62" r="4" fill="#f59e0b" />
+              <circle cx="159" cy="38" r="4" fill="#f59e0b" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品四：專案名稱</h3>
+            <p>簡短介紹第四個代表作品的特色、資料呈現方式與使用情境。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="mobileProjectTitle">
+              <title id="mobileProjectTitle">手機應用程式介面簡圖</title>
+              <rect x="72" y="12" width="76" height="136" rx="13" fill="#1e293b" />
+              <rect x="78" y="25" width="64" height="108" rx="5" fill="#ffffff" />
+              <rect x="98" y="18" width="24" height="3" rx="1.5" fill="#94a3b8" />
+              <rect x="86" y="36" width="48" height="25" rx="5" fill="#dbeafe" />
+              <circle cx="98" cy="48" r="6" fill="#3b82f6" />
+              <rect x="108" y="44" width="19" height="4" rx="2" fill="#2563eb" />
+              <rect x="108" y="51" width="14" height="3" rx="1.5" fill="#94a3b8" />
+              <rect x="86" y="68" width="48" height="8" rx="4" fill="#e2e8f0" />
+              <rect x="86" y="82" width="48" height="8" rx="4" fill="#e2e8f0" />
+              <rect x="86" y="96" width="48" height="8" rx="4" fill="#e2e8f0" />
+              <rect x="86" y="114" width="48" height="12" rx="6" fill="#10b981" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品五：專案名稱</h3>
+            <p>簡短介紹第五個代表作品的操作流程、介面設計與使用技術。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="project-illustration">
+            <svg viewBox="0 0 220 160" role="img" aria-labelledby="databaseProjectTitle">
+              <title id="databaseProjectTitle">資料庫與伺服器簡圖</title>
+              <ellipse cx="76" cy="46" rx="34" ry="12" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2" />
+              <path d="M42 46v60c0 7 15 13 34 13s34-6 34-13V46" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+              <path d="M42 66c0 7 15 13 34 13s34-6 34-13M42 86c0 7 15 13 34 13s34-6 34-13" fill="none" stroke="#3b82f6" stroke-width="2" />
+              <rect x="130" y="34" width="48" height="82" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <rect x="138" y="45" width="32" height="18" rx="3" fill="#ffffff" />
+              <circle cx="145" cy="54" r="3" fill="#10b981" />
+              <rect x="151" y="52" width="13" height="4" rx="2" fill="#94a3b8" />
+              <rect x="138" y="70" width="32" height="18" rx="3" fill="#ffffff" />
+              <circle cx="145" cy="79" r="3" fill="#10b981" />
+              <rect x="151" y="77" width="13" height="4" rx="2" fill="#94a3b8" />
+              <path d="M110 76h20" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="4 4" />
+            </svg>
+          </div>
+          <div class="work-content">
+            <h3>作品六：專案名稱</h3>
+            <p>簡短介紹第六個代表作品的架構、資料處理方式與開發成果。</p>
+            <a class="work-link" href="#">查看更多 &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    const liveClock = document.getElementById("liveClock");
+    function updateClock() {
+      liveClock.textContent = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
