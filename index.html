@@ -47,45 +47,69 @@
       text-decoration: none;
     }
 
-    /* 1. 頂部標題列 */
+    /* =========================================================
+       1. 頂部標題列 (改為背景圖片樣式，類似附圖科技深藍質感)
+       ========================================================= */
     .top-header {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 20px;
-      padding: 20px 24px;
-      background-color: var(--surface-color);
-      border-bottom: 1px solid var(--border-color);
-      position: relative;
+      padding: 30px 24px;
+      min-height: 110px;
+      
+      /* 設定背景圖，並加上深藍半透明漸層遮罩以確保文字清晰 */
+      /* 使用同資料夾中的 c001.jpg 作為背景圖片 */
+      background-image: 
+        linear-gradient(rgba(15, 32, 67, 0.82), rgba(10, 24, 51, 0.88)), 
+        url('c001.jpg');
+      
+      /* 圖片載入失敗時使用深藍底色 */
+      background-color: #0d1b3e;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      
+      border-bottom: 2px solid #1a365d;
+      overflow: hidden;
     }
 
-    .logo-circle {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--border-color);
-      background-color: var(--card-bg);
+    /* 科技感裝飾光暈與網格紋理 (純 CSS 模擬) */
+    .top-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.25), transparent 60%),
+                  linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+                  linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
-      font-weight: bold;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .logo-circle img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 1100px;
     }
 
     .site-title {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      color: #ffffff; /* 統一為白色文字 */
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(59, 130, 246, 0.6);
+      letter-spacing: 1px;
       text-align: center;
     }
+
+    /* ========================================================= */
 
     /* 2. 導覽列 */
     .navbar {
@@ -402,13 +426,11 @@
 </head>
 <body>
 
-  <!-- 1. 頂部標題與大頭貼／Logo -->
+  <!-- 1. 頂部標題與大頭貼／Logo (加入科技背景與遮罩樣式) -->
   <header class="top-header">
-    <div class="logo-circle">
-      <!-- 若要放圖片，可將下方文字改為 <img src="你的圖片路徑.jpg" alt="Logo"> -->
-      圖片
+    <div class="header-content">
+      <h1 class="site-title">NTUE Computer Science 林紅一's Projects</h1>
     </div>
-    <h1 class="site-title">NTUE Computer Science 林定遠's Projects</h1>
   </header>
 
   <!-- 2. 導覽列 -->
@@ -510,18 +532,18 @@
   <footer id="social">
     <div class="footer-inner">
       <div class="social-row">
-        <a href="https://www.facebook.com" target="_blank" class="social-btn">FB</a>
-        <a href="https://www.instagram.com" target="_blank" class="social-btn">IG</a>
-        <a href="https://www.youtube.com" target="_blank" class="social-btn">YT.</a>
+        <a href="https://www.facebook.com/share/17X5GafRPR" target="_blank" class="social-btn">FB</a>
+        <a href="https://www.instagram.com/yinst16_" target="_blank" class="social-btn">IG</a>
+        <a href="https://youtube.com/@redyi3406" target="_blank" class="social-btn">YT.</a>
       </div>
 
       <div class="footer-bottom">
         <div class="contact-info">
           <span class="contact-label">phone number</span>
-          <span class="contact-value">09XX-XXX-XXX</span>
+          <span class="contact-value">0902-208-192</span>
 
           <span class="contact-label">gmail</span>
-          <span class="contact-value">yourname@gmail.com</span>
+          <span class="contact-value">littlered1022246@gmail.com</span>
 
           <span class="contact-label">School</span>
           <span class="contact-value">國立臺北教育大學 資訊科學系</span>
@@ -572,7 +594,7 @@
     // 每 5 秒自動切換
     setInterval(() => goToSlide(currentIndex + 1), 5000);
 
-    // 4. 簡易訪問人數計數（使用瀏覽器 localStorage 記錄）
+    // 4. 簡易訪問人數計數
     const visitorEl = document.getElementById("visitorCount");
     let count = Number(localStorage.getItem("visitCount") || 0) + 1;
     localStorage.setItem("visitCount", count);
