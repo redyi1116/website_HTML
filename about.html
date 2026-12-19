@@ -60,7 +60,6 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      border-bottom: 2px solid #1a365d;
       overflow: hidden;
     }
 
@@ -88,8 +87,8 @@
     }
 
     .navbar {
-      background-color: var(--surface-color);
-      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, #0d1b3e, #10234a);
+      box-shadow: 0 10px 18px rgba(13, 27, 62, 0.08);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -117,17 +116,21 @@
       content: "|";
       position: absolute;
       right: 0;
-      color: var(--border-color);
+      color: rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-item a {
+      color: #f8fafc;
     }
 
     .nav-item a:hover {
-      color: var(--accent-color);
+      color: #93c5fd;
     }
 
     .mode-btn {
-      background: var(--card-bg);
-      color: var(--text-color);
-      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 5px 12px;
       border-radius: 6px;
       cursor: pointer;
@@ -136,13 +139,13 @@
     }
 
     .mode-btn:hover {
-      border-color: var(--accent-color);
+      border-color: #93c5fd;
     }
 
     .clock-display {
       font-variant-numeric: tabular-nums;
       font-weight: 600;
-      color: var(--accent-color);
+      color: #bfdbfe;
     }
 
     .container {
