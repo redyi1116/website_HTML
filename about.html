@@ -170,14 +170,11 @@
       margin: 0 auto;
     }
 
-    .profile-photo-placeholder {
+    .profile-photo {
       width: 100%;
       aspect-ratio: 3 / 4;
-      display: grid;
-      place-items: center;
-      background-color: var(--card-bg);
-      color: var(--muted-text);
-      text-align: center;
+      display: block;
+      object-fit: cover;
     }
 
     .profile-list {
@@ -210,7 +207,7 @@
         gap: 28px;
       }
 
-      .profile-photo-placeholder {
+      .profile-photo {
         width: 150px;
         max-width: 100%;
         justify-self: center;
@@ -252,7 +249,7 @@
     <section aria-labelledby="profileHeading">
       <h2 class="section-heading" id="profileHeading">Personal Profile</h2>
       <div class="profile-layout">
-        <div class="profile-photo-placeholder" role="img" aria-label="3:4 個人照片放置區">3:4 照片位置</div>
+        <img class="profile-photo" src="BA3V0251ok-0.jpg" alt="林宖逸的個人照片" />
         <div class="profile-details">
           <h3 class="profile-name">林宖逸</h3>
           <dl class="profile-list">
@@ -263,7 +260,7 @@
             <dt>個人簡介</dt>
             <dd>我是一個喜歡挑戰自己的人！</dd>
             <dt>興趣</dt>
-            <dd>排球、讀旅、交朋友</dd>
+            <dd>排球、獨旅、交朋友</dd>
             <dt>專長</dt>
             <dd>排球、AI協作、團隊溝通</dd>
           </dl>

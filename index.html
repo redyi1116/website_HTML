@@ -202,45 +202,8 @@
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-    }
-
-    .carousel-slide:nth-child(1) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a001.jpg");
+      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), var(--slide-image);
       color: #fff;
-    }
-
-    .carousel-slide:nth-child(2) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a002.jpg");
-      color: #fff;
-    }
-
-    .carousel-slide:nth-child(3) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a003.jpg");
-      color: #fff;
-    }
-
-    .carousel-slide:nth-child(4) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a004.jpg");
-    }
-
-    .carousel-slide:nth-child(5) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a005.jpg");
-    }
-
-    .carousel-slide:nth-child(6) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a006.jpg");
-    }
-
-    .carousel-slide:nth-child(7) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a007.jpg");
-    }
-
-    .carousel-slide:nth-child(8) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a008.jpg");
-    }
-
-    .carousel-slide:nth-child(9) {
-      background-image: linear-gradient(rgba(15, 32, 67, 0.4), rgba(10, 24, 51, 0.6)), url("a009.jpg");
     }
 
     .carousel-btn {
@@ -492,24 +455,70 @@
   <!-- 3. 輪播區 -->
   <section class="carousel-section" aria-label="Featured Slides">
     <div class="carousel-track" id="carouselTrack">
-      <div class="carousel-slide">
-        <h2>歡迎來到我的個人作品集</h2>
-        <p>這裡記錄了我在國北教大資科系的學習與開發專案。</p>
+      <div class="carousel-slide" style="--slide-image: url('a001.jpg')">
+        <h2>職業排球聯賽工作人員</h2>
+        <p>參與職業排球聯賽工作，累積賽事執行與團隊合作經驗。</p>
       </div>
-      <div class="carousel-slide">
-        <h2>精選專案展示</h2>
-        <p>涵蓋網頁開發、演算法實作與互動式應用程式。</p>
+      <div class="carousel-slide" style="--slide-image: url('a002.jpg')">
+        <h2>向校友會理事長頒發感謝狀</h2>
+        <p>向校友會理事長致贈感謝狀，感謝對活動的支持與協助。</p>
       </div>
-      <div class="carousel-slide">
-        <h2>持續探索與成長</h2>
-        <p>點擊下方區塊了解更多最新消息與未來規劃。</p>
+      <div class="carousel-slide" style="--slide-image: url('a003.jpg')">
+        <h2>台中一中女中制服日活動大成功</h2>
+        <p>制服日活動圓滿落幕，記錄活動籌備與執行的成果。</p>
       </div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 4"></div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 5"></div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 6"></div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 7"></div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 8"></div>
-      <div class="carousel-slide" role="img" aria-label="輪播圖片 9"></div>
+      <div class="carousel-slide" style="--slide-image: url('a004.jpg')">
+        <h2>計算機網路課堂重點筆記</h2>
+        <p>整理課堂重要概念與筆記，加深對計算機網路的理解。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a005.jpg')">
+        <h2>舉辦宿營活動大成功</h2>
+        <p>與團隊合作規劃並舉辦宿營，留下充實愉快的活動回憶。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a006.jpg')">
+        <h2>2026永信杯男大專組參賽</h2>
+        <p>代表隊伍參加男大專組賽事，累積競賽與團隊合作經驗。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a007.jpg')">
+        <h2>國北教大校代表隊友誼賽</h2>
+        <p>參與校代表隊友誼賽，透過交流切磋增進團隊默契。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a008.jpg')">
+        <h2>校內系際盃裁判實習</h2>
+        <p>參與系際盃裁判實習，學習賽事規則與現場執行流程。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a009.jpg')">
+        <h2>2026木鐸盃參賽</h2>
+        <p>參加木鐸盃賽事，與隊友合作迎接挑戰並累積比賽經驗。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a010.jpg')">
+        <h2>2026一般組大專盃參賽</h2>
+        <p>參與一般組大專盃，透過競賽磨練技巧並培養團隊合作。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a011.jpg')">
+        <h2>2026國北教大資科盃參賽</h2>
+        <p>參加資科盃賽事，與系上同學交流切磋、享受比賽過程。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a012.jpg')">
+        <h2>物件導向程式設計物件層級筆記</h2>
+        <p>整理物件導向程式設計的物件層級概念，複習課堂重點。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a013.jpg')">
+        <h2>2025國北教大新生盃參賽</h2>
+        <p>參與新生盃賽事，在競賽中認識夥伴並累積實戰經驗。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a014.jpg')">
+        <h2>微積分課堂筆記</h2>
+        <p>彙整微積分課堂觀念與公式，作為複習與練習的參考。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a015.jpg')">
+        <h2>應用電子學期末整理</h2>
+        <p>整理應用電子學期末重點，複習課程內容與核心概念。</p>
+      </div>
+      <div class="carousel-slide" style="--slide-image: url('a016.jpg')">
+        <h2>機率應用證明</h2>
+        <p>整理機率應用相關證明，練習推理過程並加深觀念理解。</p>
+      </div>
     </div>
 
     <button class="carousel-btn prev" id="prevBtn" aria-label="上一張">&#10094;</button>
@@ -525,6 +534,13 @@
       <button class="dot" data-index="6" aria-label="第 7 張"></button>
       <button class="dot" data-index="7" aria-label="第 8 張"></button>
       <button class="dot" data-index="8" aria-label="第 9 張"></button>
+      <button class="dot" data-index="9" aria-label="第 10 張"></button>
+      <button class="dot" data-index="10" aria-label="第 11 張"></button>
+      <button class="dot" data-index="11" aria-label="第 12 張"></button>
+      <button class="dot" data-index="12" aria-label="第 13 張"></button>
+      <button class="dot" data-index="13" aria-label="第 14 張"></button>
+      <button class="dot" data-index="14" aria-label="第 15 張"></button>
+      <button class="dot" data-index="15" aria-label="第 16 張"></button>
     </div>
   </section>
 
@@ -537,12 +553,12 @@
         <h2 class="section-heading">📰 Recently News</h2>
         <div class="news-list">
           <article class="news-card">
-            <h3>最新消息 1</h3>
-            <p>這裡可以放近期參與的競賽、課程專題或活動更新。</p>
+            <h3>最新消息 </h3>
+            <p>擔任一中女中制服日總召，活動圓滿成功</p>
           </article>
           <article class="news-card">
-            <h3>最新消息 2</h3>
-            <p>這裡可以放最新完成的網站功能或部落格筆記。</p>
+            <h3>更新功能 </h3>
+            <p>網站新增功能：可查看訪問網站累計人數</p>
           </article>
         </div>
       </div>
@@ -551,7 +567,7 @@
         <h2 class="section-heading">☆ Future Planning</h2>
         <div class="planning-card">
           <h3>未來目標與規劃</h3>
-          <p>例如：精進前後端開發技術、學習機器學習與人工智慧應用、規劃實習或專題研究方向。</p>
+          <p>精進前後端開發技術、學習人工智慧應用、規劃業界實習、加強美編相關知識。</p>
         </div>
       </div>
     </section>
@@ -562,16 +578,16 @@
       <div class="works-grid">
         <article class="work-card">
           <div>
-            <h3>作品一：專案名稱</h3>
-            <p>簡短介紹這個作品的功能、使用的技術（如 HTML/CSS/JS、Python、C++ 等）與開發心得。</p>
+            <h3>作品一：C++ 成績登記系統</h3>
+            <p>使用 C++ 設計成績登記系統，練習資料輸入、整理與成績管理。</p>
           </div>
           <a href="#" style="color: var(--accent-color); font-weight: 600;">查看更多 &rarr;</a>
         </article>
 
         <article class="work-card">
           <div>
-            <h3>作品二：專案名稱</h3>
-            <p>簡短介紹第二個代表作品的亮點、截圖連結或 GitHub 專案位置。</p>
+            <h3>作品二：財富報表分析上市公司分析</h3>
+            <p>整理上市公司財務報表資料，分析營運表現與財務指標，作為比較與觀察依據。</p>
           </div>
           <a href="#" style="color: var(--accent-color); font-weight: 600;">查看更多 &rarr;</a>
         </article>

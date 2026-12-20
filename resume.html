@@ -184,13 +184,10 @@
       width: 76px;
       height: 76px;
       margin: 0 auto 16px;
-      display: grid;
-      place-items: center;
+      display: block;
       border-radius: 50%;
       background: var(--card-bg);
-      color: var(--accent-color);
-      font-size: 2rem;
-      font-weight: 700;
+      object-fit: cover;
     }
 
     .profile-card h3 {
@@ -219,6 +216,16 @@
 
     .resume-section p + p {
       margin-top: 8px;
+    }
+
+    .skills-list {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .skills-list li {
+      line-height: 1.7;
     }
 
     .resume-section a {
@@ -262,7 +269,7 @@
     <h2 class="page-heading">個人履歷</h2>
     <div class="resume-layout">
       <aside class="profile-card">
-        <div class="profile-mark" aria-hidden="true">林</div>
+        <img class="profile-mark" src="BA3V0251ok-0.jpg" alt="林宖逸的大頭照" />
         <h3>林宖逸</h3>
         <p>國立臺北教育大學</p>
         <p>資訊科學系</p>
@@ -282,7 +289,12 @@
 
         <section class="resume-section" aria-labelledby="skillsHeading">
           <h3 id="skillsHeading">技能專長</h3>
-          <p>請補上熟悉的程式語言、開發工具與其他專業技能。</p>
+          <ul class="skills-list">
+            <li><strong>程式語言：</strong>熟悉 C++；具備 Python、Java、HTML/CSS 開發基礎。</li>
+            <li><strong>開發與工具：</strong>VS Code、Git / GitHub、GitHub Pages、Rhino 8（3D 建模與繪圖）、Suno AI。</li>
+            <li><strong>資工與工程基礎：</strong>計算機概論、物件導向、計算機網路、離散數學、數位邏輯、基礎電路接線。</li>
+            <li><strong>跨領域與軟實力：</strong>大型活動統籌與專案管理（跨校協作、預算控管）、基礎財務報表分析。</li>
+          </ul>
         </section>
 
         <section class="resume-section" aria-labelledby="experienceHeading">
